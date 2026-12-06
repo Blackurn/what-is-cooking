@@ -4,30 +4,40 @@ Thank you for helping improve this project. Contributions of code, documentation
 
 ## Work tracking
 
-**Linear is the source of truth for planned work.** Every contribution should be associated with a Linear work item, such as an issue or project task.
+**GitHub Issues are the source of truth for planned work.** Track issues on the linked What is Cooking GitHub Project board. The board is a view for managing work; do not assume that it synchronizes automatically with issues, OpenSpec, or pull requests.
 
-Before starting:
+Organize related work with a parent issue for an epic and child issues for individual features or bugs. Keep the GitHub issue, its related OpenSpec change (when used), and the pull request linked to one another. Include issue links in OpenSpec change documentation and pull request descriptions, and link the pull request and OpenSpec change from the issue.
 
-1. Find the relevant work item in Linear and confirm its scope.
-2. If there is no work item, create one in Linear or coordinate with the project maintainers before beginning.
-3. Keep the Linear item up to date as work progresses, including relevant decisions or blockers.
+The proposed board stages are:
 
-Include the Linear work item identifier or link in your pull request description so the work stays connected. A GitHub pull request does not replace the Linear work item.
+- **Backlog** — Issues awaiting exploration or prioritization.
+- **Exploring** — Investigate the problem and iteratively explore and propose an approach, using OpenSpec when appropriate. Refine the proposal with the issue and stakeholders; repeat exploration and proposal as needed.
+- **Ready** — A person has agreed on the scope and acceptance criteria, and the work is ready to implement. Do not treat an OpenSpec proposal as approval by itself.
+- **In progress** — Implement the agreed scope. Keep the issue and OpenSpec change current as decisions or blockers arise.
+- **In review** — Review the pull request, the implementation, and evidence that the acceptance criteria are met, including applicable checks. Address feedback before merging.
+- **Done** — The change is accepted and merged, and the issue is complete. Archive the OpenSpec change when appropriate.
+
+Use a `blocked` label to identify work that cannot proceed rather than adding a separate blocked column.
+
+OpenSpec is a proposed part of this workflow, not a claim that it is installed or configured in the repository. If it is unavailable, continue tracking and agreeing on scope in the GitHub issue; do not assume a tool or board integration will update related records for you.
+
+Use the Bright Factory Framework (BFF) in low-autonomy mode: a person directs the work, reviews proposed and implemented changes and their evidence, and approves changes and progression through the workflow. Run relevant checks as applicable; automation does not replace human direction, review, or approval.
 
 ## Making a change
 
-1. Create a branch from the current default branch. Include the Linear issue identifier in the branch name when practical, for example `abc-123-add-recipe-history`.
-2. Keep the change focused on the agreed work item.
-3. Follow the existing patterns and formatting in the files you change.
-4. Add or update tests when the change affects behavior, and run the relevant checks before opening a pull request.
-5. Update documentation when it is affected by the change.
+1. Find or create the relevant GitHub issue and agree on the work to be done before implementation.
+2. Create a branch from the current default branch. Include the issue number in the branch name when practical, for example `123-add-recipe-history`.
+3. Keep the change focused on the agreed work item.
+4. Follow the existing patterns and formatting in the files you change.
+5. Add or update tests when the change affects behavior, and run the relevant checks before opening a pull request.
+6. Update documentation when it is affected by the change.
 
 ## Pull requests
 
 Open a pull request against the default branch and include:
 
 - A concise summary of the change and its motivation.
-- The related Linear work item identifier or link.
+- The related GitHub issue link and OpenSpec change link, when applicable.
 - Tests and other checks you ran, including any that could not be run.
 - Screenshots or recordings for user-facing changes, when useful.
 
@@ -35,4 +45,4 @@ Keep pull requests focused and respond to review feedback. Maintainers may reque
 
 ## Reporting bugs and proposing improvements
 
-Create or update the relevant work item in Linear before starting implementation. Include enough detail to understand the problem or proposal, steps to reproduce bugs when applicable, and the expected outcome. Link related GitHub issues or pull requests from the Linear item.
+Create or update a GitHub issue before starting implementation. Use a child issue under the relevant epic for an individual feature or bug. Include enough detail to understand the problem or proposal, steps to reproduce bugs when applicable, and the expected outcome. Explore and propose a solution before agreeing on scope and acceptance criteria; link related OpenSpec changes and pull requests from the issue.
