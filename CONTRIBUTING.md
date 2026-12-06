@@ -4,51 +4,45 @@ Thank you for helping improve this project. Contributions of code, documentation
 
 ## Work tracking
 
-**GitHub Issues is the source of truth for planned work.** Every contribution should be associated with a GitHub issue.
+**GitHub Issues are the source of truth for planned work.** Track issues on the linked What is Cooking GitHub Project board. The board is a view for managing work; do not assume that it synchronizes automatically with issues, OpenSpec, or pull requests.
 
-Before starting:
+Organize related work with a parent issue for an epic and child issues for individual features or bugs. Keep the GitHub issue, its related OpenSpec change (when used), and the pull request linked to one another. Include issue links in OpenSpec change documentation and pull request descriptions, and link the pull request and OpenSpec change from the issue.
 
-1. Find the relevant GitHub issue and confirm its scope.
-2. If there is no issue, create one or coordinate with the project maintainers before beginning.
-3. Keep the issue up to date as work progresses, including relevant decisions or blockers.
+The proposed board stages are:
 
-Reference the issue in your pull request description. Use `Fixes #123` only when merging the pull request should close the issue; otherwise use a non-closing reference such as `Related to #123`. Replace the example number with the real issue number.
+- **Backlog** — Issues awaiting exploration or prioritization.
+- **Exploring** — Investigate the problem and iteratively explore and propose an approach, using OpenSpec when appropriate. Refine the proposal with the issue and stakeholders; repeat exploration and proposal as needed.
+- **Ready** — A person has agreed on the scope and acceptance criteria, and the work is ready to implement. Do not treat an OpenSpec proposal as approval by itself.
+- **In progress** — Implement the agreed scope. Keep the issue and OpenSpec change current as decisions or blockers arise.
+- **In review** — Review the pull request, the implementation, and evidence that the acceptance criteria are met, including applicable checks. Address feedback before merging.
+- **Done** — The change is accepted and merged, and the issue is complete. Archive the OpenSpec change when appropriate.
 
-### OpenSpec
+Use a `blocked` label to identify work that cannot proceed rather than adding a separate blocked column.
 
-OpenSpec is initialized for Claude Code and GitHub Copilot. Install the [OpenSpec CLI](https://github.com/Fission-AI/OpenSpec) separately if it is not already available.
+OpenSpec is a proposed part of this workflow, not a claim that it is installed or configured in the repository. If it is unavailable, continue tracking and agreeing on scope in the GitHub issue; do not assume a tool or board integration will update related records for you.
 
-For substantive changes, use the generated propose command to create a change in `openspec/changes/`, reference the GitHub issue, and review the proposal and requirements before implementation. Apply the tasks, collect test and review evidence in the pull request, and archive the completed change to update the maintained specs. Routine edits do not need a separate proposal.
-
-In Claude Code, use `/opsx:propose`, `/opsx:apply`, and `/opsx:archive`. In GitHub Copilot, use the corresponding `/opsx-propose`, `/opsx-apply`, and `/opsx-archive` prompts. Reload the client after setup if the commands do not appear.
+Use the Bright Factory Framework (BFF) in low-autonomy mode: a person directs the work, reviews proposed and implemented changes and their evidence, and approves changes and progression through the workflow. Run relevant checks as applicable; automation does not replace human direction, review, or approval.
 
 ## Making a change
 
-1. Create a branch from the current default branch. Include the issue number in the branch name when practical, for example `123-add-recipe-history`.
-2. Keep the change focused on the agreed work item.
-3. Follow the existing patterns and formatting in the files you change.
-4. Add or update tests when the change affects behavior, and run the relevant checks before opening a pull request.
-5. Update documentation when it is affected by the change.
+1. Find or create the relevant GitHub issue and agree on the work to be done before implementation.
+2. Create a branch from the current default branch. Include the issue number in the branch name when practical, for example `123-add-recipe-history`.
+3. Keep the change focused on the agreed work item.
+4. Follow the existing patterns and formatting in the files you change.
+5. Add or update tests when the change affects behavior, and run the relevant checks before opening a pull request.
+6. Update documentation when it is affected by the change.
 
 ## Pull requests
 
 Open a pull request against the default branch and include:
 
 - A concise summary of the change and its motivation.
-- The related GitHub issue number or link.
+- The related GitHub issue link and OpenSpec change link, when applicable.
 - Tests and other checks you ran, including any that could not be run.
 - Screenshots or recordings for user-facing changes, when useful.
 
 Keep pull requests focused and respond to review feedback. Maintainers may request changes before merging.
 
-## Factory controls
-
-Start at low autonomy: a person agrees the scope, reviews the change, and approves each merge and release. Choose an initial work type and baseline its results before considering more autonomy; do not change its level without the factory owner's agreement.
-
-This repository currently contains planning documents, not an application or CI. Before relying on automated gates, add and verify the relevant build, tests, and security checks, then protect the default branch so the same checks and human review apply to all changes. Repository configuration and access permissions must be checked separately; these instructions do not enforce them.
-
-See the [Bright Factory low-autonomy playbook](https://aiappsgbb.github.io/bff/playbooks/low/) for the full setup.
-
 ## Reporting bugs and proposing improvements
 
-Create or update the relevant GitHub issue before starting implementation. Include enough detail to understand the problem or proposal, steps to reproduce bugs when applicable, and the expected outcome. Reference related issues or pull requests.
+Create or update a GitHub issue before starting implementation. Use a child issue under the relevant epic for an individual feature or bug. Include enough detail to understand the problem or proposal, steps to reproduce bugs when applicable, and the expected outcome. Explore and propose a solution before agreeing on scope and acceptance criteria; link related OpenSpec changes and pull requests from the issue.
