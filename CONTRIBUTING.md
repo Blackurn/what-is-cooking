@@ -13,7 +13,7 @@ The proposed board stages are:
 - **Backlog** — Issues awaiting exploration or prioritization.
 - **Exploring** — Investigate the problem and iteratively explore and propose an approach, using OpenSpec when appropriate. Refine the proposal with the issue and stakeholders; repeat exploration and proposal as needed.
 - **Ready** — A person has agreed on the scope and acceptance criteria, and the work is ready to implement. Do not treat an OpenSpec proposal as approval by itself.
-- **In progress** — Implement the agreed scope. Keep the issue and OpenSpec change current as decisions or blockers arise.
+- **In progress** — Implement the agreed scope. Keep the issue and OpenSpec change current as decisions or blockers arise. Move to In Review once the fully implemented.
 - **In review** — Review the pull request, the implementation, and evidence that the acceptance criteria are met, including applicable checks. Address feedback before merging.
 - **Done** — The change is accepted and merged, and the issue is complete. Archive the OpenSpec change when appropriate.
 
