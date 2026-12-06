@@ -1,5 +1,6 @@
 name: Reproducible bug fix
 description: Report a bug with reproduction steps and testable acceptance criteria.
+labels: ["bug"]
 body:
   - type: textarea
     id: reproduction
@@ -8,6 +9,13 @@ body:
       description: Describe the problem, prerequisites, steps to reproduce it, and the actual result.
     validations:
       required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence of the problem
+      description: Optionally share screenshots, logs, or links that demonstrate the problem. Evidence of the fix belongs in the pull request.
+    validations:
+      required: false
   - type: textarea
     id: acceptance
     attributes:
