@@ -13,7 +13,7 @@ The proposed board stages are:
 - **Backlog** — Issues awaiting exploration or prioritization.
 - **Exploring** — Investigate the problem and iteratively explore and propose an approach, using OpenSpec when appropriate. Refine the proposal with the issue and stakeholders; repeat exploration and proposal as needed. Once ready create a spec change move issue to Ready.
 - **Ready** — A person has agreed on the scope and acceptance criteria, and the work is ready to implement. Do not treat an OpenSpec proposal as approval by itself.
-- **In progress** — Implement the agreed scope. Keep the issue and OpenSpec change current as decisions or blockers arise. Move to In Review once the fully implemented.
+- **In progress** — Implement the agreed scope. Keep the issue and OpenSpec change current as decisions or blockers arise. Create a Oull Request and move to In Review once the fully implemented.
 - **In review** — A person reviews the pull request, the implementation, and evidence that the acceptance criteria are met, including applicable checks. Address feedback before merging.
 - **Done** — The change is accepted and merged, and the issue is complete. Archive the OpenSpec change when appropriate.
 
@@ -22,6 +22,14 @@ Use a `blocked` label to identify work that cannot proceed rather than adding a 
 OpenSpec is a proposed part of this workflow, not a claim that it is installed or configured in the repository. If it is unavailable, continue tracking and agreeing on scope in the GitHub issue; do not assume a tool or board integration will update related records for you.
 
 Use the Bright Factory Framework (BFF) in low-autonomy mode: a person directs the work, reviews proposed and implemented changes and their evidence, and approves changes and progression through the workflow. Run relevant checks as applicable; automation does not replace human direction, review, or approval.
+
+### OpenSpec lifecycle
+
+When using OpenSpec:
+
+1. Before committing, update the change's specifications and task checklist to reflect what was implemented and verified. Commit them alongside the relevant code.
+2. Keep the change active during review, and update it when the requirements or implementation change. A commit alone does not mean the change is complete.
+3. Once the whole change is accepted and merged, archive it and update the maintained specifications. In Copilot, use `/opsx-archive` when available. Submit the archive updates in a separate reviewed commit or pull request.
 
 ## Making a change
 

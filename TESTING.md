@@ -2,10 +2,17 @@
 
 ## What exists today
 
-This checkout has no application source, package manifest, test suite, or CI
-workflow. There are therefore no application test, build, or lint commands to
-run yet. [The basic application OpenSpec change](openspec/changes/basic-application/)
-describes proposed work, not implemented checks.
+The application has automated server and browser-flow tests. Install
+dependencies and Playwright's Chromium, then run:
+
+```sh
+npm ci
+npx playwright install chromium
+npm test
+```
+
+These tests use the mock generator and do not require Ollama or Kubernetes.
+There is currently no build, lint, or CI workflow.
 
 For changes to tracked files, run `git diff --check` to check for whitespace
 errors. Review new files as well; that command does not include untracked files.
@@ -14,8 +21,9 @@ the checkout.
 
 ## Recommended test layers
 
-These are recommendations for when the corresponding application and tooling
-exist, not currently available or enforced checks:
+The first two layers are covered by the current test suite. The remaining
+layers are recommendations for future capabilities, not currently available
+or enforced checks:
 
 - **Unit and API:** Test deterministic recipe generation, input validation,
   streaming completion and errors, disconnects, and unsupported routes.
