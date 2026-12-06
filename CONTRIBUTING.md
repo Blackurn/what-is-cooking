@@ -21,6 +21,13 @@ Use a `blocked` label to identify work that cannot proceed rather than adding a 
 
 OpenSpec 2.3.0 is configured in this repository with committed, project-scoped skills under `.agents/skills/`. GitHub Copilot, including its hosted coding agent, reads these skills directly; Claude Code uses the links under `.claude/skills/`. The available workflow names include `/openspec-propose`, `/openspec-explore`, `/openspec-apply-change`, `/openspec-sync-specs`, and `/openspec-archive-change`. OpenSpec's project router is available as `/openspec`.
 
+The project-scoped `/bug-receipt` skill is available for bug investigation
+and fix closeout under `.github/skills/bug-receipt`, with links under
+`.agents/skills/` and `.claude/skills/`. It is vendored from
+[awesome-copilot](https://github.com/github/awesome-copilot/tree/71eb6045d40fee1158eae256bc3de22b2d86e581/skills/bug-receipt),
+originally published by [lMysticl/bug-receipt](https://github.com/lMysticl/bug-receipt);
+its license notices are included with the skill.
+
 The OpenSpec CLI is installed separately from the application. To refresh this repository's skills after upgrading the CLI, run `openspec update` from the repository root. The npm-distributed CLI requires Node.js 22.20.0 or newer; the standalone CLI does not require Node.js. This does not change the application's Node.js 20 minimum or the Node 20 CI checks. The CLI is not an application dependency. If the CLI or a skill is unavailable, continue tracking and agreeing on scope in the GitHub issue; do not assume a tool or board integration will update related records for you.
 
 Use the Bright Factory Framework (BFF) in low-autonomy mode: people write issues, agree scope, direct the work, review changes and evidence, and approve every merge and release. Run relevant checks as applicable; automation does not replace human direction, review, or approval. Work is manually coordinated today; medium autonomy is not enabled.
@@ -62,3 +69,12 @@ Keep pull requests focused and respond to review feedback. Maintainers may reque
 ## Reporting bugs and proposing improvements
 
 Create or update a GitHub issue before starting implementation. Use a child issue under the relevant epic for an individual feature or bug. The reproducible bug-fix form requires reproduction steps and testable acceptance criteria; blank issues remain available for epics and general requests. Include enough detail to understand the problem or proposal and the expected outcome. Explore and propose a solution before agreeing on scope and acceptance criteria; link related OpenSpec changes and pull requests from the issue.
+
+For bug investigation and fix closeout, use the bug-receipt skill to record
+the problem, baseline, root cause, change, proof, gaps, and evidence source.
+Include the receipt in the pull request's acceptance criteria and evidence
+section for human review, or provide it with the investigation when there is
+no pull request. Mark missing or inconclusive evidence as `PARTIAL` or
+`BLOCKED`, not verified; distinguish supplied evidence from checks run now.
+The receipt supports review and does not determine eligibility, assign work,
+or replace human approval.
