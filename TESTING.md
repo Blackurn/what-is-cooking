@@ -12,7 +12,13 @@ npm test
 ```
 
 These tests use the mock generator and do not require Ollama or Kubernetes.
-There is currently no build, lint, or CI workflow.
+GitHub Actions runs `npm test` on every pull request as **Application tests**,
+installing Chromium and its Linux dependencies with
+`npx playwright install --with-deps chromium`. The existing **OpenSpec merge
+readiness** workflow is separate. A maintainer must configure `Application tests`
+as required in branch protection or a ruleset to enforce it as a merge gate;
+the workflow alone does not enforce it. There is currently no build or lint
+command.
 
 For changes to tracked files, run `git diff --check` to check for whitespace
 errors. Review new files as well; that command does not include untracked files.

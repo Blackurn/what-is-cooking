@@ -19,9 +19,11 @@ The proposed board stages are:
 
 Use a `blocked` label to identify work that cannot proceed rather than adding a separate blocked column.
 
-OpenSpec is a proposed part of this workflow, not a claim that it is installed or configured in the repository. If it is unavailable, continue tracking and agreeing on scope in the GitHub issue; do not assume a tool or board integration will update related records for you.
+OpenSpec is configured in this repository, and OpenSpec skills and prompts are included. The OpenSpec CLI is installed separately; the repository configuration and skills do not install it. If the CLI or a skill is unavailable, continue tracking and agreeing on scope in the GitHub issue; do not assume a tool or board integration will update related records for you.
 
-Use the Bright Factory Framework (BFF) in low-autonomy mode: a person directs the work, reviews proposed and implemented changes and their evidence, and approves changes and progression through the workflow. Run relevant checks as applicable; automation does not replace human direction, review, or approval.
+Use the Bright Factory Framework (BFF) in low-autonomy mode: people write issues, agree scope, direct the work, review changes and evidence, and approve every merge and release. Run relevant checks as applicable; automation does not replace human direction, review, or approval. Work is manually coordinated today; medium autonomy is not enabled.
+
+Before any work type can progress toward medium autonomy, a person must select and approve its scope and acceptance criteria, verify that its checks and human review gates are effective, and explicitly approve that progression. Reproducible, narrowly scoped bug fixes are a possible future candidate, not an authorization to automate them.
 
 ### OpenSpec lifecycle
 
@@ -32,6 +34,8 @@ When using OpenSpec:
 3. Before merging, sync the completed change's delta specifications into the maintained specifications, then archive the change. In Copilot, use `/opsx-archive` when available and choose to sync the specs. Include both the synced specifications and the archive in the implementation pull request for human review.
 
 The **OpenSpec merge readiness** pull request check blocks completed active changes and checks requirements in changed archives against the maintained specs. Incomplete proposals remain allowed. Requirement text must match the delta, apart from trailing whitespace; a reviewer must still verify correctness. Configure this check as required in the `main` branch protection rules or ruleset to enforce it.
+
+The **Application tests** pull request check runs the current suite, including the Chromium browser flow. A maintainer must separately make `Application tests` required in branch protection or a ruleset for it to be an enforced merge gate; the workflow alone does not enforce it.
 
 ## Making a change
 
@@ -55,4 +59,4 @@ Keep pull requests focused and respond to review feedback. Maintainers may reque
 
 ## Reporting bugs and proposing improvements
 
-Create or update a GitHub issue before starting implementation. Use a child issue under the relevant epic for an individual feature or bug. Include enough detail to understand the problem or proposal, steps to reproduce bugs when applicable, and the expected outcome. Explore and propose a solution before agreeing on scope and acceptance criteria; link related OpenSpec changes and pull requests from the issue.
+Create or update a GitHub issue before starting implementation. Use a child issue under the relevant epic for an individual feature or bug. The reproducible bug-fix form requires reproduction steps and testable acceptance criteria; blank issues remain available for epics and general requests. Include enough detail to understand the problem or proposal and the expected outcome. Explore and propose a solution before agreeing on scope and acceptance criteria; link related OpenSpec changes and pull requests from the issue.

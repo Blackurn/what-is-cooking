@@ -1,0 +1,17 @@
+name: Reproducible bug fix
+description: Report a bug with reproduction steps and testable acceptance criteria.
+body:
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Describe the problem, prerequisites, steps to reproduce it, and the actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Describe the expected behavior in terms that can be tested.
+    validations:
+      required: true
