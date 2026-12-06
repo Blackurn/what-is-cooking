@@ -1,0 +1,14 @@
+schema: spec-driven
+
+context: |
+  This repository plans a recipe application using local AI. Read
+  ARCHITECTURE.md, CAPABILITIES.md, and DESIGN.md as relevant; they describe
+  intended behavior and may not reflect an implemented application.
+  GitHub Issues is the source of truth for planned work. Link substantive
+  changes to a GitHub issue and follow CONTRIBUTING.md.
+
+rules:
+  proposal:
+    - Reference the associated GitHub issue and identify the intended outcome.
+  tasks:
+    - Include appropriate verification and documentation updates.
