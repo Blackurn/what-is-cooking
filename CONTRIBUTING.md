@@ -29,7 +29,7 @@ Use the Bright Factory Framework (BFF) in low-autonomy mode: a person directs th
 2. Create a branch from the current default branch. Include the issue number in the branch name when practical, for example `123-add-recipe-history`.
 3. Keep the change focused on the agreed work item.
 4. Follow the existing patterns and formatting in the files you change.
-5. Add or update tests when the change affects behavior, and run the relevant checks before opening a pull request.
+5. Add or update tests when the change affects behavior, and run the relevant checks before opening a pull request. See [TESTING.md](TESTING.md) for available checks and reporting guidance.
 6. Update documentation when it is affected by the change.
 
 ## Pull requests
