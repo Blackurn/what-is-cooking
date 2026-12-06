@@ -23,6 +23,14 @@ OpenSpec is a proposed part of this workflow, not a claim that it is installed o
 
 Use the Bright Factory Framework (BFF) in low-autonomy mode: a person directs the work, reviews proposed and implemented changes and their evidence, and approves changes and progression through the workflow. Run relevant checks as applicable; automation does not replace human direction, review, or approval.
 
+### OpenSpec lifecycle
+
+When using OpenSpec:
+
+1. Before committing, update the change's specifications and task checklist to reflect what was implemented and verified. Commit them alongside the relevant code.
+2. Keep the change active during review, and update it when the requirements or implementation change. A commit alone does not mean the change is complete.
+3. Once the whole change is accepted and merged, archive it and update the maintained specifications. In Copilot, use `/opsx-archive` when available. Submit the archive updates in a separate reviewed commit or pull request.
+
 ## Making a change
 
 1. Find or create the relevant GitHub issue and agree on the work to be done before implementation.
