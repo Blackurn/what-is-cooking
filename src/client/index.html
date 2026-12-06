@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>What is Cooking</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">A little inspiration for your kitchen</p>
+        <h1>What is Cooking?</h1>
+        <p>Turn the ingredients you have into a recipe idea.</p>
+      </header>
+      <div class="layout">
+        <section class="card">
+          <h2>What's in your kitchen?</h2>
+          <form id="recipe-form">
+            <label for="ingredients">Your ingredients</label>
+            <textarea id="ingredients" name="ingredients" rows="6" placeholder="Tomatoes, pasta, garlic..." required></textarea>
+            <p class="hint">Separate ingredients with commas or put each on a new line.</p>
+            <button type="submit">Generate recipe</button>
+          </form>
+        </section>
+        <section class="card" aria-labelledby="recipe-heading">
+          <h2 id="recipe-heading">Your recipe</h2>
+          <p id="status" role="status" aria-live="polite">Your recipe will appear here.</p>
+          <p id="error" role="alert" hidden></p>
+          <pre id="recipe"></pre>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>
