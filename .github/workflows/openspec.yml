@@ -1,0 +1,26 @@
+name: OpenSpec merge readiness
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  openspec:
+    name: OpenSpec merge readiness
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Test readiness check
+        run: node --test tests/openspec.test.js
+      - name: Check archive and spec synchronization
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: node scripts/check-openspec.mjs "$BASE_SHA"

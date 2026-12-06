@@ -15,7 +15,7 @@ The proposed board stages are:
 - **Ready** — A person has agreed on the scope and acceptance criteria, and the work is ready to implement. Do not treat an OpenSpec proposal as approval by itself.
 - **In progress** — Implement the agreed scope. Keep the issue and OpenSpec change current as decisions or blockers arise. Create a Oull Request and move to In Review once the fully implemented.
 - **In review** — A person reviews the pull request, the implementation, and evidence that the acceptance criteria are met, including applicable checks. Address feedback before merging.
-- **Done** — The change is accepted and merged, and the issue is complete. Archive the OpenSpec change when appropriate.
+- **Done** — The change is accepted and merged, and the issue is complete.
 
 Use a `blocked` label to identify work that cannot proceed rather than adding a separate blocked column.
 
@@ -28,8 +28,10 @@ Use the Bright Factory Framework (BFF) in low-autonomy mode: a person directs th
 When using OpenSpec:
 
 1. Before committing, update the change's specifications and task checklist to reflect what was implemented and verified. Commit them alongside the relevant code.
-2. Keep the change active during review, and update it when the requirements or implementation change. A commit alone does not mean the change is complete.
-3. Once the whole change is accepted and merged, archive it and update the maintained specifications. In Copilot, use `/opsx-archive` when available. Submit the archive updates in a separate reviewed commit or pull request.
+2. Keep the change active while implementation and requirements are still evolving. A commit alone does not mean the change is complete.
+3. Before merging, sync the completed change's delta specifications into the maintained specifications, then archive the change. In Copilot, use `/opsx-archive` when available and choose to sync the specs. Include both the synced specifications and the archive in the implementation pull request for human review.
+
+The **OpenSpec merge readiness** pull request check blocks completed active changes and checks requirements in changed archives against the maintained specs. Incomplete proposals remain allowed. Requirement text must match the delta, apart from trailing whitespace; a reviewer must still verify correctness. Configure this check as required in the `main` branch protection rules or ruleset to enforce it.
 
 ## Making a change
 
