@@ -19,7 +19,9 @@ The proposed board stages are:
 
 Use a `blocked` label to identify work that cannot proceed rather than adding a separate blocked column.
 
-OpenSpec is configured in this repository, and OpenSpec skills and prompts are included. The OpenSpec CLI is installed separately; the repository configuration and skills do not install it. If the CLI or a skill is unavailable, continue tracking and agreeing on scope in the GitHub issue; do not assume a tool or board integration will update related records for you.
+OpenSpec 2.3.0 is configured in this repository with committed, project-scoped skills under `.agents/skills/`. GitHub Copilot, including its hosted coding agent, reads these skills directly; Claude Code uses the links under `.claude/skills/`. The available workflow names include `/openspec-propose`, `/openspec-explore`, `/openspec-apply-change`, `/openspec-sync-specs`, and `/openspec-archive-change`. OpenSpec's project router is available as `/openspec`.
+
+The OpenSpec CLI is installed separately from the application. To refresh this repository's skills after upgrading the CLI, run `openspec update` from the repository root. The npm-distributed CLI requires Node.js 22.20.0 or newer; the standalone CLI does not require Node.js. This does not change the application's Node.js 20 minimum or the Node 20 CI checks. The CLI is not an application dependency. If the CLI or a skill is unavailable, continue tracking and agreeing on scope in the GitHub issue; do not assume a tool or board integration will update related records for you.
 
 Use the Bright Factory Framework (BFF) in low-autonomy mode: people write issues, agree scope, direct the work, review changes and evidence, and approve every merge and release. Run relevant checks as applicable; automation does not replace human direction, review, or approval. Work is manually coordinated today; medium autonomy is not enabled.
 
@@ -31,7 +33,7 @@ When using OpenSpec:
 
 1. Before committing, update the change's specifications and task checklist to reflect what was implemented and verified. Commit them alongside the relevant code.
 2. Keep the change active while implementation and requirements are still evolving. A commit alone does not mean the change is complete.
-3. Before merging, sync the completed change's delta specifications into the maintained specifications, then archive the change. In Copilot, use `/opsx-archive` when available and choose to sync the specs. Include both the synced specifications and the archive in the implementation pull request for human review.
+3. Before merging, sync the completed change's delta specifications into the maintained specifications, then archive the change. In Copilot, use `/openspec-archive-change` when available and choose to sync the specs. Include both the synced specifications and the archive in the implementation pull request for human review.
 
 The **OpenSpec merge readiness** pull request check blocks completed active changes and checks requirements in changed archives against the maintained specs. Incomplete proposals remain allowed. Requirement text must match the delta, apart from trailing whitespace; a reviewer must still verify correctness. Configure this check as required in the `main` branch protection rules or ruleset to enforce it.
 
